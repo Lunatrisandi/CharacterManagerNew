@@ -3,24 +3,65 @@ package com.unpri.charactermanager.model;
 public class Character {
 
     private String name;
-    private int level;
     private CharacterType type;
+    private int level;
 
-    public Character(String name, int level, CharacterType type) {
-        this.name = name;
-        this.level = level;
+    public Character(
+            String name,
+            CharacterType type,
+            int level) {
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama tidak boleh kosong"
+            );
+        }
+
+        if (name.trim().length() > 20) {
+            throw new IllegalArgumentException(
+                    "Nama maksimal 20 karakter"
+            );
+        }
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Role harus dipilih"
+            );
+        }
+
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                    "Level harus antara 1 sampai 99"
+            );
+        }
+
+        if (type == CharacterType.MAGE &&
+                level > 60) {
+
+            throw new IllegalArgumentException(
+                    "MAGE tidak boleh memiliki level di atas 60"
+            );
+        }
+
+        this.name = name.trim();
         this.type = type;
+        this.level = level;
     }
 
     public String getName() {
         return name;
     }
 
+    public CharacterType getType() {
+        return type;
+    }
+
     public int getLevel() {
         return level;
     }
 
-    public CharacterType getType() {
-        return type;
+    @Override
+    public String toString() {
+        return name + " - " + type + " - Level " + level;
     }
 }

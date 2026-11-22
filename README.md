@@ -1,13 +1,13 @@
-Character Manager — TP3 (Java Visual SIH-6406)
+# Character Manager — TP3 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
 Character Manager adalah aplikasi Java sederhana yang digunakan untuk mengelola data karakter game menggunakan konsep Object-Oriented Programming (OOP). Program ini mengimplementasikan class, enum, constructor, encapsulation, method, serta validasi data. Selain itu, aplikasi menyediakan fitur level up, mana, dan pengecekan status hidup karakter.
 
-Hasil Output
+# Hasil Output
 ![alt text](screenshots/tp3.png)
 
-Struktur Folder
+# Struktur Folder
 
 CharacterManagerNew
 │
@@ -22,17 +22,16 @@ CharacterManagerNew
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBSaEjTa1-HRouFOAIbQDK6Ab6l14r5AjI12270OtqmmGg?e=mf0aIq]
 
-________________________________________________________________________________________________
+_______________________________________________________________________________________________
 
+# Character Manager — TP5 (Java Visual SIH-6406)
 
-Character Manager — TP5 (Java Visual SIH-6406)
-
-Deskripsi Project
+# Deskripsi Project
 
 Character Manager adalah aplikasi sederhana berbasis Java yang digunakan untuk mengelola data karakter game. Project ini mengimplementasikan konsep Object-Oriented Programming (OOP) seperti class, object, encapsulation, collection, method overriding, dan enum.
 
@@ -180,7 +179,7 @@ akan dianggap karakter yang sama.
 Hasil Output
 ![alt text](screenshots/tp5.png)
 
-Struktur Project
+# Struktur Project
 com.unpri.charactermanager
 │
 ├── Main.java
@@ -190,16 +189,16 @@ com.unpri.charactermanager
     ├── CharacterManager.java
     └── CharacterType.java
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBhCxH4lz9DSb6pL-5FAL0sAfvzjrUEsdZ8RusYiMvnTYs?e=uZaojx]
 
-________________________________________________________________________________________________
+_______________________________________________________________________________________________
 
-Character Manager — TP8 (Java Visual SIH-6406)
+# Character Manager — TP8 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
 Sebelum Penambahan Character
 (Tambahkan screenshot sebelum menambah 2 character baru)
@@ -243,13 +242,13 @@ Legolas	55	ARCHER	Mewakili tipe pemanah
 Itachi	70	MAGE	Digunakan untuk menguji fitur pencarian karakter terkuat
 Karakter dipilih dengan level yang berbeda-beda agar perhitungan rata-rata level dan pencarian karakter terkuat dapat diuji dengan jelas.
 
-Hasil Output Sebelum
+# Hasil Output Sebelum
 ![alt text](screenshots/sebelumtp8.png)
 
-Hasil Output Susudah
+# Hasil Output Susudah
 ![alt text](screenshots/sesudahtp8.png)
 
-Struktur Project
+# Struktur Project
 CharacterManagerNew
 │
 ├── screenshots
@@ -273,15 +272,16 @@ CharacterManagerNew
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5abKaZnNAaQMmCg2ibE5ieK2FtdOLvI?e=dvvx9z]
 
-________________________________________________________________________________________________
-Character Manager — TP10 (Java Visual SIH-6406)
+_______________________________________________________________________________________________
 
-Deskripsi
+# Character Manager — TP10 (Java Visual SIH-6406)
+
+# Deskripsi
 
 Implementasi MainWindow
 Pada TP11, aplikasi Character Manager dikembangkan dari aplikasi console menjadi aplikasi GUI menggunakan Java Swing. GUI dibuat menggunakan class MainWindow yang berada pada package view dan mewarisi (extends) class JFrame.
@@ -357,13 +357,13 @@ Memilih Character Type
 Menutup jendela aplikasi
 Setiap event akan memicu kode tertentu melalui event listener yang telah didaftarkan pada komponen GUI.
 
-Hasil Output Sebelum tp10
+# Hasil Output Sebelum tp10
 ![alt text]![alt text](screenshots/sebelumtp10.png)
 
-Hasil Output Sesudah tp10
+# Hasil Output Sesudah tp10
 ![alt text]![alt text](screenshots/sesudahtp10.png)
 
-Struktur Project
+# Struktur Project
 CharacterManagerNew
 │
 ├── screenshots
@@ -387,15 +387,16 @@ CharacterManagerNew
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5abKaZnNAaQMmCg2ibE5ieK2FtdOLvI?e=dvvx9z]
 
 ______________________________________________________________________________________________________________
 
-TP12 - Layout Manager & MVC
+# TP12 - Layout Manager & MVC
 
+# Deskripsi
 Struktur Panel Bersarang
 Aplikasi menggunakan BorderLayout sebagai layout utama pada MainWindow. Area NORTH berisi panel header dan panel statistik yang disusun menggunakan panel pembungkus. Header berfungsi untuk menampilkan judul aplikasi dan form input karakter.
 
@@ -424,15 +425,15 @@ setLayout(null);
 setBounds(...);
 tidak digunakan karena posisi komponen harus diatur secara manual dan tidak responsif terhadap perubahan ukuran jendela.
 
-Screenshot Resize
+# Screenshot Resize
 Screenshot 1 - Ukuran Normal
 ![alt text](screenshots/ukurannormaltp12.png)
 
-screenshots/tp12- Besar.png
+# screenshots/tp12- Besar.png
 Screenshot 2 - Jendela Diperbesar
 ![alt text](screenshots/ukuranperbesartp12.png)
 
-screenshots/tp12- Kecil.png
+# screenshots/tp12- Kecil.png
 Screenshot 3 - Jendela Diperkecil
 ![alt text](screenshots/ukurandiperkeciltp12.png)
 
@@ -482,7 +483,7 @@ ATK = Level × 20
 Sehingga pengguna dapat melihat statistik tambahan tanpa memenuhi tampilan utama aplikasi.
 
 
-Struktur Project
+# Struktur Project
 CharacterManager
 │
 ├── README.md
@@ -508,7 +509,101 @@ CharacterManager
                     ├── AppTheme.java
                     └── MainWindow.java
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBOBEou28cMTZN4R-ZtPPE1AXVw8zU1C6KjKFn172kdHCk?e=qhU5Lh]                  
+Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBOBEou28cMTZN4R-ZtPPE1AXVw8zU1C6KjKFn172kdHCk?e=qhU5Lh]  
+
+______________________________________________________________________________________________
+
+# TP14 - Validasi Input & Mini Challenge
+
+# Deskripsi
+Tabel Uji
+No	Input	Hasil Diharapkan	Hasil Nyata	Lapisan
+1	Nama kosong	Ditolak	Ditolak	View
+2	Nama diawali spasi	Ditolak	Ditolak	View
+3	Nama lebih dari 20 karakter	Ditolak	Ditolak	Model
+4	Nama duplikat Arthur	Ditolak	Ditolak	View
+5	Mage level 70	Ditolak	Ditolak	Model
+6	Warrior level 70	Berhasil	Berhasil	Model
+7	Archer level 5	Berhasil	Berhasil	Model
+8	Level 0	Ditolak	Ditolak	Model
+
+Kompromi Sementara
+
+Implementasi masih memiliki beberapa kompromi sementara:
+
+ActionListener masih dibuat langsung di CharacterFormPanel sehingga View masih mengetahui proses penyimpanan data.
+CharacterFormPanel masih memanggil CharacterManager secara langsung dan belum menggunakan Controller terpisah.
+Validasi sebagian dilakukan di View dan sebagian di Model untuk menjaga kesederhanaan implementasi tugas.
+Aplikasi masih menggunakan penyimpanan data di memori (ArrayList) sehingga data akan hilang ketika aplikasi ditutup.
+Validasi Tambahan
+Validasi 1 - Nama Tidak Boleh Diawali Spasi
+
+Lokasi: View (CharacterFormPanel)
+
+Alasan:
+
+Validasi ini berhubungan langsung dengan cara pengguna mengisi form sehingga lebih tepat dilakukan sebelum data dikirim ke Model.
+
+Validasi 2 - Nama Maksimal 20 Karakter
+
+Lokasi: Model (Character)
+
+Alasan:
+
+Aturan ini merupakan bagian dari integritas data Character sehingga harus selalu berlaku walaupun objek dibuat dari sumber selain GUI.
+
+Mini Challenge
+Aturan
+
+Role MAGE tidak boleh memiliki level di atas 60.
+
+Lokasi
+
+Model (Character.java)
+
+Alasan
+
+Aturan tersebut merupakan business rule karakter sehingga harus dijaga langsung oleh Model agar tidak bisa dilanggar dari bagian program manapun.
+
+# Hasil Output Error Tanpa Nama
+![alt text](screenshots/errornamakosongtp14.png)
+
+# Hasil Output Erro Nama Duplikat
+![alt text](screenshots/errornamaduplikattp14.png)
+
+# Hasil Output Berhasil Semua 
+![alt text](screenshots/berhasiltanpaerrortp14.png)
+
+# Struktur Project
+CharacterManagerNew
+│
+├── src
+│   └── com
+│       └── unpri
+│           └── charactermanager
+│               │
+│               ├── Main.java
+│               │
+│               ├── model
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               │
+│               └── view
+│                   ├── AppTheme.java
+│                   ├── CharacterFormPanel.java
+│                   └── MainWindow.java
+│
+├── README.md
+└── screenshots
+    ├── error-nama-kosong.png
+    ├── error-nama-duplikat.png
+    └── sukses-tambah-character.png
+
+# Identitas
+Nama : Luna Tri Sandi
+NIM : 253303621240
+Google Docs Bagian D : https://1drv.ms/w/c/265fce39944988d2/IQCQvVFOKgnkSafO7xMTSPtQATTCZXukSHntL2jnuaZr2rc?e=2KFhZv    

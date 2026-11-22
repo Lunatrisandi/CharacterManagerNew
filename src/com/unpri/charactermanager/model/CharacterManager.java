@@ -5,38 +5,96 @@ import java.util.List;
 
 public class CharacterManager {
 
-    private ArrayList<Character> characters;
+    private List<Character> characters;
 
     public CharacterManager() {
+
         characters = new ArrayList<>();
+
+        characters.add(
+                new Character(
+                        "Arthur",
+                        CharacterType.WARRIOR,
+                        6
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Lyra",
+                        CharacterType.MAGE,
+                        5
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Robin",
+                        CharacterType.ARCHER,
+                        3
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Elena",
+                        CharacterType.HEALER,
+                        4
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Garrick",
+                        CharacterType.WARRIOR,
+                        2
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Seraphina",
+                        CharacterType.MAGE,
+                        8
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Kael",
+                        CharacterType.ARCHER,
+                        5
+                )
+        );
+
+        characters.add(
+                new Character(
+                        "Mirelle",
+                        CharacterType.HEALER,
+                        1
+                )
+        );
     }
 
-    public boolean addCharacter(Character character) {
-
+    public void addCharacter(Character character) {
         characters.add(character);
-        return true;
     }
 
-    public int getTotalCharacters() {
-        return characters.size();
+    public List<Character> getCharacters() {
+        return characters;
     }
 
-    public List<Character> getAllCharacters() {
-        return new ArrayList<>(characters);
-    }
-
-    public double getAverageLevel() {
-
-        if (characters.isEmpty()) {
-            return 0;
-        }
-
-        int total = 0;
+    public boolean isNameTaken(String name) {
 
         for (Character c : characters) {
-            total += c.getLevel();
+
+            if (c.getName()
+                    .equalsIgnoreCase(name)) {
+
+                return true;
+            }
         }
 
-        return (double) total / characters.size();
+        return false;
     }
 }
