@@ -17,7 +17,7 @@ method isAlive().
 Berikut merupakan hasil menjalankan program Character Manager,
 termasuk pengujian method isAlive().
 
-![Screenshot Output Terminal](screenshot/output-terminal.png)
+![Screenshot Output Terminal](screenshots/tp3.png)
 
 # Struktur Folder Proyek
 
@@ -40,4 +40,4 @@ CharacterManagerNew/
 Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?usp=sharing]
+Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?tab=t.0]
