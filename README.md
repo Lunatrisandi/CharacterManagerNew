@@ -1,13 +1,17 @@
-Character Manager — TP3 (Java Visual SIH-6406)
+# Character Manager — TP3 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
-Character Manager adalah aplikasi Java sederhana yang digunakan untuk mengelola data karakter game menggunakan konsep Object-Oriented Programming (OOP). Program ini mengimplementasikan class, enum, constructor, encapsulation, method, serta validasi data. Selain itu, aplikasi menyediakan fitur level up, mana, dan pengecekan status hidup karakter.
+Character Manager adalah aplikasi Java sederhana yang digunakan untuk mengelola data karakter game menggunakan konsep Object-Oriented Programming (OOP).
 
-Hasil Output
+Program ini mengimplementasikan class, enum, constructor, encapsulation, method, serta validasi data.
+
+Selain itu, aplikasi menyediakan fitur level up, mana, dan pengecekan status hidup karakter menggunakan method isAlive().
+
+# Hasil Output
 ![alt text](screenshots/tp3.png)
 
-Struktur Folder
+# Struktur Folder
 
 CharacterManagerNew
 │
@@ -22,17 +26,14 @@ CharacterManagerNew
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBSaEjTa1-HRouFOAIbQDK6Ab6l14r5AjI12270OtqmmGg?e=mf0aIq]
-
 ________________________________________________________________________________________________
+# Character Manager — TP5 (Java Visual SIH-6406)
 
-
-Character Manager — TP5 (Java Visual SIH-6406)
-
-Deskripsi Project
+# Deskripsi Project
 
 Character Manager adalah aplikasi sederhana berbasis Java yang digunakan untuk mengelola data karakter game. Project ini mengimplementasikan konsep Object-Oriented Programming (OOP) seperti class, object, encapsulation, collection, method overriding, dan enum.
 
@@ -177,10 +178,10 @@ Naruto (Level 50)
 Naruto (Level 90)
 akan dianggap karakter yang sama.
 
-Hasil Output
+# Hasil Output
 ![alt text](screenshots/tp5.png)
 
-Struktur Project
+# Struktur Project
 com.unpri.charactermanager
 │
 ├── Main.java
@@ -190,90 +191,96 @@ com.unpri.charactermanager
     ├── CharacterManager.java
     └── CharacterType.java
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBhCxH4lz9DSb6pL-5FAL0sAfvzjrUEsdZ8RusYiMvnTYs?e=uZaojx]
+Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?usp=sharing]
 
 ________________________________________________________________________________________________
 
-Character Manager — TP8 (Java Visual SIH-6406)
+# Character Manager — TP8 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
-Sebelum Penambahan Character
-(Tambahkan screenshot sebelum menambah 2 character baru)
+Pada TP8, aplikasi Character Manager dikembangkan
+dari aplikasi berbasis console menjadi aplikasi
+berbasis Graphical User Interface (GUI) menggunakan
+Java Swing.
 
-Contoh data:
+Aplikasi menampilkan daftar karakter secara dinamis,
+jumlah karakter, dan statistik rata-rata level.
 
-Naruto (Level 50)
-Sasuke (Level 48)
-Kakashi (Level 60)
-Rata-rata Level: 52.67
+## 3. Alur Data dan Konsep MVC
 
-Sesudah Penambahan Character
-(Tambahkan screenshot setelah menambah 2 character baru)
+Pada aplikasi Character Manager, Main.java digunakan
+sebagai titik awal program untuk membuat objek
+CharacterManager dan menjalankan MainWindow.
 
-Contoh data:
+CharacterManager berperan sebagai pengelola data
+(Model), sedangkan MainWindow berperan sebagai
+tampilan antarmuka kepada pengguna (View).
 
-Naruto (Level 50)
-Sasuke (Level 48)
-Kakashi (Level 60)
-Legolas (Level 55)
-Itachi (Level 70)
-Rata-rata Level: 56.60
+Ketika pengguna menekan tombol tambah karakter,
+ActionListener menangani event tersebut dan memanggil
+method addCharacter() pada CharacterManager.
 
-Aliran Data dan MVC
-Program menggunakan pola MVC (Model-View-Controller) sederhana.
+Setelah data berubah, MainWindow memperbarui daftar
+karakter, jumlah karakter, dan rata-rata level
+sehingga informasi yang ditampilkan selalu sesuai.
 
-Class Main.java bertugas sebagai titik awal program. Pada class ini dibuat objek CharacterManager dan data karakter awal, kemudian objek tersebut dikirim ke MainWindow.
+Dalam implementasi ini, sebagian tanggung jawab
+Controller masih berada di MainWindow melalui
+ActionListener.
 
-Class CharacterManager berperan sebagai Model yang menyimpan dan mengelola data karakter. Seluruh proses seperti menambah karakter, mencari karakter, menghitung rata-rata level, dan mengambil daftar karakter dilakukan pada class ini.
+## 4. Karakter Baru
 
-Class MainWindow berperan sebagai View yang bertugas menampilkan data ke antarmuka pengguna menggunakan Java Swing. Data karakter ditampilkan secara dinamis menggunakan perulangan dari hasil getAllCharacters().
+Pada TP8, terdapat dua karakter tambahan.
 
-Dengan pemisahan ini, logika pengelolaan data dan tampilan tidak tercampur sehingga program lebih mudah dikembangkan dan dipelihara.
+### Goku
+- Tipe: WARRIOR
+- Level: 90
+- Alasan: Goku dipilih sebagai karakter bertipe
+  WARRIOR karena memiliki kemampuan bertarung
+  yang kuat. Level 90 digunakan untuk mewakili
+  karakter dengan kemampuan tinggi.
 
-Daftar Karakter dan Alasan Pemilihan
-Nama	Level	Type	Alasan
-Naruto	50	WARRIOR	Mewakili karakter petarung dengan level menengah
-Sasuke	48	MAGE	Mewakili tipe karakter dengan kemampuan khusus
-Kakashi	60	WARRIOR	Digunakan sebagai karakter berlevel tinggi
-Legolas	55	ARCHER	Mewakili tipe pemanah
-Itachi	70	MAGE	Digunakan untuk menguji fitur pencarian karakter terkuat
-Karakter dipilih dengan level yang berbeda-beda agar perhitungan rata-rata level dan pencarian karakter terkuat dapat diuji dengan jelas.
+### Gandalf
+- Tipe: MAGE
+- Level: 70
+- Alasan: Gandalf menggunakan tipe MAGE karena
+  karakter ini identik dengan kemampuan sihir.
+  Level 70 digunakan untuk menggambarkan
+  karakter dengan kemampuan sihir yang baik.
 
-Hasil Output Sebelum
-![alt text](screenshots/sebelumtp8.png)
+Kedua karakter tersebut ditambahkan untuk
+memperluas data karakter dan menguji perubahan
+statistik rata-rata level.
 
-Hasil Output Susudah
-![alt text](screenshots/sesudahtp8.png)
+# Hasil Output Sesudah
+![alt text](screenshots/sesudah_tp8.png)
 
-Struktur Project
-CharacterManagerNew
-│
-├── screenshots
-│   ├── tp3.png
-│   └── tp5.png
-│
-├── src
-│   └── com
-│       └── unpri
-│           └── charactermanager
-│               │
+# Hasil Output Sebelum
+![alt text](screenshots/sebelum_tp8.png)
+
+# Struktur Project
+CharacterManagerNew/
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
 │               ├── Main.java
-│               │
-│               ├── model
+│               ├── model/
 │               │   ├── Character.java
 │               │   ├── CharacterManager.java
 │               │   └── CharacterType.java
-│               │
-│               └── view
+│               └── view/
 │                   └── MainWindow.java
-│
+├── screenshots/
+│   ├── tp8-sebelum.png
+│   └── tp8-sesudah.png
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5abKaZnNAaQMmCg2ibE5ieK2FtdOLvI?e=dvvx9z]
+Google Docs Bagian D : [https://docs.google.com/document/d/17wtpNOH6rjWZXC6HOk7Ee2i50zk83huqwJ8opzxNcEU/edit?usp=sharing]
