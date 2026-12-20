@@ -36,7 +36,7 @@ CharacterManagerNew/
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
 Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?tab=t.0]
