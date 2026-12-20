@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
@@ -5,13 +6,17 @@ import java.util.List;
 
 public class CharacterManager {
 
-    private ArrayList<Character> characters;
+    private final ArrayList<Character> characters;
 
     public CharacterManager() {
         characters = new ArrayList<>();
     }
 
     public boolean addCharacter(Character character) {
+
+        if (character == null) {
+            return false;
+        }
 
         characters.add(character);
         return true;

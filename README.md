@@ -394,8 +394,9 @@ Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5ab
 
 ______________________________________________________________________________________________________________
 
-TP12 - Layout Manager & MVC
+# TP12 - Layout Manager & MVC
 
+# Deskripsi
 Struktur Panel Bersarang
 Aplikasi menggunakan BorderLayout sebagai layout utama pada MainWindow. Area NORTH berisi panel header dan panel statistik yang disusun menggunakan panel pembungkus. Header berfungsi untuk menampilkan judul aplikasi dan form input karakter.
 
@@ -424,7 +425,7 @@ setLayout(null);
 setBounds(...);
 tidak digunakan karena posisi komponen harus diatur secara manual dan tidak responsif terhadap perubahan ukuran jendela.
 
-Screenshot Resize
+# Hasil Output
 Screenshot 1 - Ukuran Normal
 ![alt text](screenshots/ukurannormaltp12.png)
 
@@ -434,7 +435,7 @@ Screenshot 2 - Jendela Diperbesar
 
 screenshots/tp12- Kecil.png
 Screenshot 3 - Jendela Diperkecil
-![alt text](screenshots/ukurandiperkeciltp12.png)
+![alt text](screenshots/ukuranperkeciltp12.png)
 
 
 
@@ -482,33 +483,39 @@ ATK = Level × 20
 Sehingga pengguna dapat melihat statistik tambahan tanpa memenuhi tampilan utama aplikasi.
 
 
-Struktur Project
-CharacterManager
-│
-├── README.md
+# Struktur Project
+CharacterManagerNew
 │
 ├── screenshots
-│   ├── tp12-normal.png
-│   ├── tp12-besar.png
-│   └── tp12-kecil.png
+│   ├── sebelumtp8.png
+│   ├── sebelump10.png
+│   ├── sesudahtp8.png
+│   ├── sesudahtp10.png
+│   ├── tp3.png
+│   ├── tp5.png
+│   ├── ukurannormal.png
+│   ├── ukuranperbesar.png
+│   └── ukurandiperkecil.png
 │
-└── src
-    └── com
-        └── unpri
-            └── charactermanager
-                │
-                ├── Main.java
-                │
-                ├── model
-                │   ├── Character.java
-                │   ├── CharacterManager.java
-                │   └── CharacterType.java
-                │
-                └── view
-                    ├── AppTheme.java
-                    └── MainWindow.java
+├── src
+│   └── com
+│       └── unpri
+│           └── charactermanager
+│               │
+│               ├── model
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               │
+│               ├── view
+│               │   ├── AppTheme.java
+│               │   └── MainWindow.java
+│               │
+│               └── Main.java
+│
+└── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBOBEou28cMTZN4R-ZtPPE1AXVw8zU1C6KjKFn172kdHCk?e=qhU5Lh]                  
+Google Docs Bagian D : [https://docs.google.com/document/d/1csR4tKl-VNmi-QSp6oMN7T85ElsQV2L-VIKxCWM5CiM/edit?usp=sharing]                  
