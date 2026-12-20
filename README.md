@@ -279,9 +279,9 @@ NIM : 253303621240
 Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5abKaZnNAaQMmCg2ibE5ieK2FtdOLvI?e=dvvx9z]
 
 ________________________________________________________________________________________________
-Character Manager — TP10 (Java Visual SIH-6406)
+# Character Manager — TP10 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
 Implementasi MainWindow
 Pada TP11, aplikasi Character Manager dikembangkan dari aplikasi console menjadi aplikasi GUI menggunakan Java Swing. GUI dibuat menggunakan class MainWindow yang berada pada package view dan mewarisi (extends) class JFrame.
@@ -357,16 +357,20 @@ Memilih Character Type
 Menutup jendela aplikasi
 Setiap event akan memicu kode tertentu melalui event listener yang telah didaftarkan pada komponen GUI.
 
-Hasil Output Sebelum tp10
+# Hasil Output Sebelum tp10
 ![alt text](screenshots/sebelum10.png)
 
-Hasil Output Sesudah tp10
+# Hasil Output Sesudah tp10
 ![alt text](screenshots/sesudahtp10.png)
 
-Struktur Project
+# Struktur Project
 CharacterManagerNew
 │
 ├── screenshots
+│   ├── sebelum10.png
+│   ├── sebelumtp8.png
+│   ├── sesudahtp8.png
+│   ├── sesudahtp10.png
 │   ├── tp3.png
 │   └── tp5.png
 │
@@ -383,11 +387,12 @@ CharacterManagerNew
 │               │   └── CharacterType.java
 │               │
 │               └── view
+│                   ├── AppTheme.java
 │                   └── MainWindow.java
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQC1HpyTXEGJSZtj5abKaZnNAaQMmCg2ibE5ieK2FtdOLvI?e=dvvx9z]
+Google Docs Bagian D : [https://docs.google.com/document/d/1jo_kyDCYRAa4IZFWZ8gNEG_P31QXKHJRhWCxwaTW9P0/edit?usp=sharing]

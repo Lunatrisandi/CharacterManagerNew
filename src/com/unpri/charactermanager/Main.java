@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager;
 
 import javax.swing.SwingUtilities;
