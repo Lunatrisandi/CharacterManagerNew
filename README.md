@@ -1,28 +1,43 @@
-Character Manager — TP3 (Java Visual SIH-6406)
+# Character Manager — TP3 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
-Character Manager adalah aplikasi Java sederhana yang digunakan untuk mengelola data karakter game menggunakan konsep Object-Oriented Programming (OOP). Program ini mengimplementasikan class, enum, constructor, encapsulation, method, serta validasi data. Selain itu, aplikasi menyediakan fitur level up, mana, dan pengecekan status hidup karakter.
+Character Manager adalah aplikasi Java sederhana yang
+digunakan untuk mengelola data karakter game menggunakan
+konsep Object-Oriented Programming (OOP).
 
-Contoh Output
-(![alt text](TP3/screenshots/tp3.png))
+Program ini mengimplementasikan class, enum, constructor,
+encapsulation, method, serta validasi data.
 
-Struktur Folder
+Selain itu, aplikasi menyediakan fitur level up, mana,
+dan pengecekan status hidup karakter menggunakan
+method isAlive().
 
-CharacterManagerNew
+# Screenshot Output Terminal
+Berikut merupakan hasil menjalankan program Character Manager,
+termasuk pengujian method isAlive().
+
+![Screenshot Output Terminal](screenshot/output-terminal.png)
+
+# Struktur Folder Proyek
+
+CharacterManagerNew/
 │
-├── src
-│   └── com
-│       └── unpri
-│           └── charactermanager
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
 │               ├── Main.java
-│               └── model
+│               └── model/
 │                   ├── Character.java
 │                   └── CharacterType.java
+│
+├── screenshot/
+│   └── output-terminal.png
 │
 └── README.md
 
 Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBSaEjTa1-HRouFOAIbQDK6Ab6l14r5AjI12270OtqmmGg?e=mf0aIq]
+Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?usp=sharing]
