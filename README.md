@@ -1,31 +1,124 @@
-Character Manager — TP3 (Java Visual SIH-6406)
+# Character Manager — TP3 (Java Visual SIH-6406)
 
-Deskripsi
+# Deskripsi
 
-Character Manager adalah aplikasi Java sederhana yang digunakan untuk mengelola data karakter game menggunakan konsep Object-Oriented Programming (OOP). Program ini mengimplementasikan class, enum, constructor, encapsulation, method, serta validasi data. Selain itu, aplikasi menyediakan fitur level up, mana, dan pengecekan status hidup karakter.
+Character Manager merupakan aplikasi berbasis Java
+yang digunakan untuk mengelola karakter game.
 
-Hasil Output
-(![alt text](TP3/screenshots/tp3.png))
+Aplikasi menerapkan konsep Object-Oriented Programming
+(OOP), seperti encapsulation, method overriding,
+collection, dan enum.
 
-Struktur Folder
+Pada AP6, aplikasi dikembangkan dengan fitur
+pengelolaan karakter, pencarian, analisis level,
+penolakan nama duplikat, dan pengujian reference.
 
-CharacterManagerNew
+## Bagian A -Implementasi Core 
+### 1. addCharacter()
+
+Menambahkan karakter baru ke dalam sistem.
+Karakter dengan nama yang sama akan ditolak.
+
+### 2. findByName()
+
+Mencari karakter berdasarkan nama.
+
+### 3. removeCharacter()
+
+Menghapus karakter berdasarkan nama.
+
+### 4. getTotalCharacters()
+
+Mengembalikan jumlah karakter yang tersimpan.
+
+### 5. getAllCharacters()
+
+Mengembalikan salinan ArrayList sehingga perubahan
+struktur daftar hasil tidak memengaruhi daftar asli.
+
+Contoh:
+
+```java
+return new ArrayList<>(characters);
+```
+
+### 6. equals()
+
+Method equals() membandingkan karakter berdasarkan
+nama menggunakan aturan perbandingan yang sesuai
+dengan implementasi Character.java.
+
+## Bagian B - Mini Challenge
+
+### 1. getAverageLevel()
+
+Menghitung rata-rata level seluruh karakter.
+
+Jika daftar kosong, method mengembalikan 0.0
+untuk menghindari pembagian dengan nol.
+
+### 2. findByType()
+
+Mencari seluruh karakter berdasarkan tipe tertentu.
+
+Contoh:
+
+java
+manager.findByType(CharacterType.WARRIOR);
+
+
+## Bagian C - Fitur Analitik Rancangan Sendiri
+
+### findStrongestCharacter()
+
+Saya membuat method findStrongestCharacter()
+untuk mencari karakter dengan level tertinggi
+dalam daftar.
+
+Method membandingkan level setiap karakter
+dan mengembalikan karakter dengan level tertinggi.
+
+Jika daftar kosong, method mengembalikan null.
+
+Saya memilih fitur ini karena dapat membantu
+pengguna mengetahui karakter terkuat berdasarkan
+level tanpa memeriksa setiap karakter secara manual.
+
+Method ini tidak mengekspos ArrayList asli sehingga
+struktur daftar tetap terlindungi.
+
+Namun, hasilnya berupa referensi objek Character
+yang sama dengan objek dalam daftar internal.
+
+Kompleksitas waktu method adalah O(n)
+
+# Hasil Output
+
+![Screenshot pengujian AP6](screenshots/tp5.png)
+
+# Struktur Folder Proyek
+
+CharacterManagerNew/
 │
-├── src
-│   └── com
-│       └── unpri
-│           └── charactermanager
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
 │               ├── Main.java
-│               └── model
+│               └── model/
 │                   ├── Character.java
+│                   ├── CharacterManager.java
 │                   └── CharacterType.java
+│
+├── screenshot/
+│   └── output-ap6.png
 │
 └── README.md
 
-Identitas Mahasiswa
+# Identitas Mahasiswa
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : [https://1drv.ms/w/c/265fce39944988d2/IQBSaEjTa1-HRouFOAIbQDK6Ab6l14r5AjI12270OtqmmGg?e=mf0aIq]
+Google Docs Bagian D : [https://docs.google.com/document/d/1nIEoS71-H4hM1LdgtfaPikIEyFHK_XzJuQdKfoKJ1sw/edit?usp=sharing]
 
 ________________________________________________________________________________________________
 

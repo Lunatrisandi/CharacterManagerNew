@@ -1,17 +1,29 @@
 package com.unpri.charactermanager.model;
 
-import java.util.Objects;
+import java.util.Locale;
 
 public class Character {
 
-    private String name;
+    private final String name;
     private int level;
-    private CharacterType type;
+    private final CharacterType type;
 
     public Character(String name, int level, CharacterType type) {
-        this.name = name;
-        this.level = level;
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama tidak boleh kosong");
+        }
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Tipe tidak boleh null");
+        }
+
+        this.name = name.trim();
         this.type = type;
+
+        setLevel(level);
     }
 
     public String getName() {
@@ -27,6 +39,12 @@ public class Character {
     }
 
     public void setLevel(int level) {
+
+        if (level < 1) {
+            throw new IllegalArgumentException(
+                    "Level minimal 1");
+        }
+
         this.level = level;
     }
 
@@ -37,26 +55,25 @@ public class Character {
             return true;
         }
 
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!(obj instanceof Character)) {
             return false;
         }
 
         Character other = (Character) obj;
 
-        return Objects.equals(this.name, other.name);
+        return name.equalsIgnoreCase(other.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        return name.toLowerCase(Locale.ROOT).hashCode();
     }
 
     @Override
     public String toString() {
-        return "Character{" +
-                "name='" + name + '\'' +
-                ", level=" + level +
-                ", type=" + type +
-                '}';
+
+        return "Character{name='" + name
+                + "', level=" + level
+                + ", type=" + type + "}";
     }
 }

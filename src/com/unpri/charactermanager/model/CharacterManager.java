@@ -1,34 +1,35 @@
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class CharacterManager {
 
-    private ArrayList<Character> characters;
+    private final ArrayList<Character> characters =
+            new ArrayList<>();
 
-    public CharacterManager() {
-        characters = new ArrayList<>();
-    }
+    // BAGIAN A: IMPLEMENTASI CORE
 
     public boolean addCharacter(Character character) {
 
-        if (characters.contains(character)) {
+        if (character == null
+                || findByName(character.getName()) != null) {
             return false;
         }
 
-        characters.add(character);
-        return true;
+        return characters.add(character);
     }
 
     public Character findByName(String name) {
 
-        for (Character character : characters) {
+        if (name == null) {
+            return null;
+        }
 
-            if (character.getName().equalsIgnoreCase(name)) {
-                return character;
+        for (Character c : characters) {
+
+            if (c.getName().equalsIgnoreCase(name.trim())) {
+                return c;
             }
-
         }
 
         return null;
@@ -36,56 +37,57 @@ public class CharacterManager {
 
     public boolean removeCharacter(String name) {
 
-        Character character = findByName(name);
+        Character found = findByName(name);
 
-        if (character != null) {
-            characters.remove(character);
-            return true;
-        }
-
-        return false;
+        return found != null && characters.remove(found);
     }
 
     public int getTotalCharacters() {
         return characters.size();
     }
 
-    public List<Character> getAllCharacters() {
+    public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
+
+    // BAGIAN B: MINI CHALLENGE
 
     public double getAverageLevel() {
 
         if (characters.isEmpty()) {
-            return 0;
+            return 0.0;
         }
 
-        int total = 0;
+        long sum = 0;
 
-        for (Character character : characters) {
-            total += character.getLevel();
+        for (Character c : characters) {
+            sum += c.getLevel();
         }
 
-        return (double) total / characters.size();
+        return (double) sum / characters.size();
     }
 
     public ArrayList<Character> findByType(CharacterType type) {
 
         ArrayList<Character> result = new ArrayList<>();
 
-        for (Character character : characters) {
+        for (Character c : characters) {
 
-            if (character.getType() == type) {
-                result.add(character);
+            if (c.getType() == type) {
+                result.add(c);
             }
-
         }
 
         return result;
     }
 
+    // BAGIAN C: FITUR ANALITIK
+
     /**
-     * Mengembalikan character dengan level tertinggi.
+     * Mencari karakter dengan level tertinggi.
+     *
+     * @return karakter berlevel tertinggi atau null
+     *         jika daftar karakter kosong
      */
     public Character findStrongestCharacter() {
 
@@ -95,12 +97,11 @@ public class CharacterManager {
 
         Character strongest = characters.get(0);
 
-        for (Character character : characters) {
+        for (Character c : characters) {
 
-            if (character.getLevel() > strongest.getLevel()) {
-                strongest = character;
+            if (c.getLevel() > strongest.getLevel()) {
+                strongest = c;
             }
-
         }
 
         return strongest;

@@ -1,8 +1,10 @@
 package com.unpri.charactermanager.model;
 
 public enum CharacterType {
+
     WARRIOR,
     MAGE,
     ARCHER,
-    ASSASSIN
+    NECROMANCER
+
 }
