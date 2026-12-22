@@ -606,4 +606,4 @@ CharacterManagerNew
 # Identitas
 Nama : Luna Tri Sandi
 NIM : 253303621240
-Google Docs Bagian D : https://1drv.ms/w/c/265fce39944988d2/IQCQvVFOKgnkSafO7xMTSPtQATTCZXukSHntL2jnuaZr2rc?e=2KFhZv    
+Google Docs Bagian D :https://docs.google.com/document/d/1yh6wN11YC-MeTR7rpg63wOkEu_Jfg5fgonqJjxLCsNg/edit?usp=sharing

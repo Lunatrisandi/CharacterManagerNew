@@ -4,139 +4,491 @@ import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+
+import java.text.ParseException;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingUtilities;
+
+import javax.swing.border.Border;
 
 public class CharacterFormPanel extends JPanel {
 
-    private CharacterManager manager;
-    private Runnable refreshCallback;
+    // =========================
+    // KONSTANTA VALIDASI
+    // =========================
 
-    private JTextField txtName;
-    private JComboBox<CharacterType> cmbRole;
-    private JSpinner spLevel;
-    private JButton btnAdd;
+    private static final int MIN_NAME_LENGTH = 3;
+    private static final int MAX_NAME_LENGTH = 30;
+
+    private static final int MIN_LEVEL = 1;
+    private static final int MAX_LEVEL = 99;
+
+    // =========================
+    // MODEL
+    // =========================
+
+    private final CharacterManager manager;
+
+    // Callback untuk memperbarui MainWindow
+    private Runnable onCharacterAdded;
+
+    // =========================
+    // KOMPONEN FORM
+    // =========================
+
+    private final JTextField nameField;
+
+    private final JComboBox<CharacterType> typeComboBox;
+
+    private final JSpinner levelSpinner;
+
+    private final JButton addButton;
+
+    private final JLabel errorLabel;
+
+    // =========================
+    // BORDER
+    // =========================
+
+    private final Border originalNameBorder;
+
+    private final Border originalLevelBorder;
+
+    private final Border errorBorder =
+            BorderFactory.createLineBorder(Color.RED, 2);
+
+    // =========================
+    // CONSTRUCTOR
+    // =========================
+
+    public CharacterFormPanel(CharacterManager manager) {
+
+        this(manager, null);
+    }
 
     public CharacterFormPanel(
             CharacterManager manager,
-            Runnable refreshCallback) {
+            Runnable onCharacterAdded
+    ) {
+
+        if (manager == null) {
+            throw new IllegalArgumentException(
+                    "CharacterManager tidak boleh null"
+            );
+        }
 
         this.manager = manager;
-        this.refreshCallback = refreshCallback;
+        this.onCharacterAdded = onCharacterAdded;
 
-        initComponents();
-    }
+        setLayout(new BorderLayout(10, 10));
 
-    private void initComponents() {
+        setBorder(
+                BorderFactory.createTitledBorder(
+                        "Tambah Karakter Baru"
+                )
+        );
 
-        setLayout(new FlowLayout(FlowLayout.LEFT));
+        // =========================
+        // INPUT NAMA
+        // =========================
 
-        txtName = new JTextField(15);
+        nameField = new JTextField(20);
 
-        cmbRole = new JComboBox<>(
+        // =========================
+        // INPUT ROLE
+        // =========================
+
+        typeComboBox = new JComboBox<>(
                 CharacterType.values()
         );
 
-        spLevel = new JSpinner(
+        // =========================
+        // INPUT LEVEL
+        // =========================
+
+        levelSpinner = new JSpinner(
                 new SpinnerNumberModel(
                         1,
-                        1,
-                        99,
+                        MIN_LEVEL,
+                        MAX_LEVEL,
                         1
                 )
         );
 
-        btnAdd = new JButton(
-                "Tambah Character"
+        // =========================
+        // TOMBOL
+        // =========================
+
+        addButton = new JButton(
+                "Tambah Karakter"
         );
 
-        add(new JLabel("Nama"));
-        add(txtName);
+        // =========================
+        // PESAN ERROR
+        // =========================
 
-        add(new JLabel("Role"));
-        add(cmbRole);
+        errorLabel = new JLabel(" ");
 
-        add(new JLabel("Level"));
-        add(spLevel);
+        errorLabel.setForeground(Color.RED);
 
-        add(btnAdd);
+        // =========================
+        // SIMPAN BORDER ASLI
+        // =========================
 
-        btnAdd.addActionListener(
-                e -> addCharacter()
+        originalNameBorder = nameField.getBorder();
+
+        originalLevelBorder = levelSpinner.getBorder();
+
+        // =========================
+        // PANEL INPUT
+        // =========================
+
+        JPanel inputPanel = new JPanel(
+                new GridLayout(3, 2, 10, 10)
         );
+
+        inputPanel.add(new JLabel("Nama:"));
+        inputPanel.add(nameField);
+
+        inputPanel.add(new JLabel("Role:"));
+        inputPanel.add(typeComboBox);
+
+        inputPanel.add(new JLabel("Level:"));
+        inputPanel.add(levelSpinner);
+
+        // =========================
+        // PANEL BAGIAN BAWAH
+        // =========================
+
+        JPanel bottomPanel = new JPanel(
+                new BorderLayout(5, 5)
+        );
+
+        JPanel buttonPanel = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT)
+        );
+
+        buttonPanel.add(addButton);
+
+        bottomPanel.add(
+                errorLabel,
+                BorderLayout.CENTER
+        );
+
+        bottomPanel.add(
+                buttonPanel,
+                BorderLayout.SOUTH
+        );
+
+        // =========================
+        // SUSUN FORM
+        // =========================
+
+        add(inputPanel, BorderLayout.CENTER);
+
+        add(bottomPanel, BorderLayout.SOUTH);
+
+        // =========================
+        // EVENT TOMBOL
+        // =========================
+
+        addButton.addActionListener(e -> {
+            addCharacter();
+        });
+
+        // Enter pada nama juga dapat
+        // menjalankan proses penambahan
+        nameField.addActionListener(e -> {
+            addCharacter();
+        });
     }
+
+    // =================================
+    // VALIDASI NAMA
+    // =================================
+
+    private String validateName(String name) {
+
+        // 1. KELENGKAPAN
+
+        if (name == null || name.trim().isEmpty()) {
+
+            return "Nama karakter tidak boleh kosong.";
+        }
+
+        String cleanName = name.trim();
+
+        // 2. PANJANG NAMA
+
+        if (cleanName.length() < MIN_NAME_LENGTH
+                || cleanName.length() > MAX_NAME_LENGTH) {
+
+            return "Nama harus terdiri dari "
+                    + MIN_NAME_LENGTH
+                    + " sampai "
+                    + MAX_NAME_LENGTH
+                    + " karakter.";
+        }
+
+        // 3. FORMAT NAMA
+
+        if (!cleanName.matches("[a-zA-Z ]+")) {
+
+            return "Nama hanya boleh berisi huruf dan spasi.";
+        }
+
+        // Aturan tambahan:
+        // Tidak boleh ada spasi berurutan
+
+        if (cleanName.contains("  ")) {
+
+            return "Nama tidak boleh mengandung spasi berurutan.";
+        }
+
+        // 4. KEUNIKAN
+
+        if (manager.isNameTaken(cleanName)) {
+
+            return "Nama karakter sudah digunakan.";
+        }
+
+        // Nama valid
+        return null;
+    }
+
+    // =================================
+    // PROSES TAMBAH KARAKTER
+    // =================================
 
     private void addCharacter() {
 
+        // Bersihkan tampilan error sebelumnya
+        resetError();
+
+        // Ambil input nama
+        String name = nameField.getText().trim();
+
+        // Jalankan validasi nama
+        String validationMessage = validateName(name);
+
+        if (validationMessage != null) {
+
+            showNameError(validationMessage);
+
+            return;
+        }
+
+        // Ambil role
+        CharacterType type =
+                (CharacterType) typeComboBox.getSelectedItem();
+
+        if (type == null) {
+
+            showGeneralError(
+                    "Silakan pilih role karakter."
+            );
+
+            typeComboBox.requestFocusInWindow();
+
+            return;
+        }
+
+        // =========================
+        // COMMIT SPINNER
+        // =========================
+
         try {
 
-            String originalText =
-                    txtName.getText();
+            levelSpinner.commitEdit();
 
-            if (originalText.isEmpty()) {
+        } catch (ParseException e) {
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Nama wajib diisi"
-                );
+            showLevelError(
+                    "Level harus berupa angka yang valid."
+            );
 
-                return;
-            }
+            return;
+        }
 
-            // VALIDASI BARU (VIEW)
-            if (originalText.startsWith(" ")) {
+        // =========================
+        // AMBIL NILAI LEVEL
+        // =========================
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Nama tidak boleh diawali spasi"
-                );
+        Object spinnerValue = levelSpinner.getValue();
 
-                return;
-            }
+        if (!(spinnerValue instanceof Number)) {
 
-            String name =
-                    originalText.trim();
+            showLevelError(
+                    "Nilai level tidak valid."
+            );
 
-            if (manager.isNameTaken(name)) {
+            return;
+        }
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Nama sudah digunakan"
-                );
+        int level = ((Number) spinnerValue).intValue();
 
-                return;
-            }
+        // =========================
+        // VALIDASI RANGE
+        // =========================
 
-            CharacterType type =
-                    (CharacterType)
-                            cmbRole.getSelectedItem();
+        if (level < MIN_LEVEL || level > MAX_LEVEL) {
 
-            int level =
-                    (Integer)
-                            spLevel.getValue();
+            showLevelError(
+                    "Level harus antara 1 sampai 99."
+            );
 
-            Character character =
-                    new Character(
-                            name,
-                            type,
-                            level
-                    );
+            return;
+        }
+
+        // =========================
+        // SIMPAN KE MODEL
+        // =========================
+
+        try {
+
+            Character character = new Character(
+                    name,
+                    type,
+                    level
+            );
 
             manager.addCharacter(character);
 
-            txtName.setText("");
-            spLevel.setValue(1);
+            // Bersihkan form
+            clearForm();
 
-            refreshCallback.run();
+            // Beri tahu MainWindow
+            if (onCharacterAdded != null) {
 
-        } catch (Exception ex) {
+                onCharacterAdded.run();
+            }
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    ex.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+        } catch (IllegalArgumentException e) {
+
+            // Pesan validasi berasal dari Model
+            showGeneralError(e.getMessage());
+
         }
     }
-}
+
+    // =================================
+    // TAMPILKAN ERROR NAMA
+    // =================================
+
+    private void showNameError(String message) {
+
+        errorLabel.setText(message);
+
+        nameField.setBorder(errorBorder);
+
+        SwingUtilities.invokeLater(() -> {
+
+            nameField.requestFocusInWindow();
+
+        });
+    }
+
+    // =================================
+    // TAMPILKAN ERROR LEVEL
+    // =================================
+
+    private void showLevelError(String message) {
+
+        errorLabel.setText(message);
+
+        levelSpinner.setBorder(errorBorder);
+
+        SwingUtilities.invokeLater(() -> {
+
+            if (levelSpinner.getEditor()
+                    instanceof JSpinner.DefaultEditor) {
+
+                JFormattedTextField editor =
+                        ((JSpinner.DefaultEditor)
+                        levelSpinner.getEditor())
+                        .getTextField();
+
+                editor.requestFocusInWindow();
+
+            } else {
+
+                levelSpinner.requestFocusInWindow();
+            }
+        });
+    }
+
+    // =================================
+    // TAMPILKAN ERROR MODEL
+    // =================================
+
+    private void showGeneralError(String message) {
+
+        if (message == null || message.trim().isEmpty()) {
+
+            message = "Data karakter tidak valid.";
+        }
+
+        errorLabel.setText(message);
+    }
+
+    // =================================
+    // RESET ERROR
+    // =================================
+
+    private void resetError() {
+
+        errorLabel.setText(" ");
+
+        nameField.setBorder(originalNameBorder);
+
+        levelSpinner.setBorder(originalLevelBorder);
+    }
+
+    // =================================
+    // BERSIHKAN FORM
+    // =================================
+
+    private void clearForm() {
+
+        nameField.setText("");
+
+        if (typeComboBox.getItemCount() > 0) {
+
+            typeComboBox.setSelectedIndex(0);
+        }
+
+        levelSpinner.setValue(1);
+
+        resetError();
+
+        SwingUtilities.invokeLater(() -> {
+
+            nameField.requestFocusInWindow();
+
+        });
+    }
+
+    // =================================
+    // CALLBACK MAINWINDOW
+    // =================================
+
+    public void setOnCharacterAdded(
+            Runnable onCharacterAdded
+    ) {
+
+        this.onCharacterAdded = onCharacterAdded;
+    }
+}    
